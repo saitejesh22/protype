@@ -1,0 +1,730 @@
+[
+  {
+    "id": 9,
+    "incident_type": "General Field Update",
+    "description": "General Field Update reported at Eluru Please Help Please Help.  Required units: None.",
+    "location": "Eluru Please Help Please Help",
+    "latitude": -36.7810623,
+    "longitude": 174.8303424,
+    "location_confidence": "High",
+    "people_affected": 0,
+    "people_injured": 0,
+    "people_missing": 0,
+    "deaths": 0,
+    "resources_required": [],
+    "severity": "Critical",
+    "priority_score": 55,
+    "priority_level": "Medium",
+    "priority_factors": [
+      "+50 Critical incident tier",
+      "+5 SOS / Mayday emergency confirmed"
+    ],
+    "source": "Baofeng Operator",
+    "source_confidence": 0.75,
+    "source_credibility": "Medium",
+    "sos_detected": true,
+    "transcript": "reporting at Eluru please help please help over",
+    "status": "New",
+    "created_at": "2026-12-10T04:43:42.606Z",
+    "updated_at": "2026-12-10T04:43:42.606Z",
+    "department_reports": [
+      {
+        "id": "dept-1796878300976-1",
+        "department": "District Emergency Operations Center (DEOC)",
+        "status": "Reported",
+        "reported_at": "2026-12-10T04:43:42.606Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO DISTRICT EMERGENCY OPERATIONS CENTER (DEOC): General Field Update at Eluru Please Help Please Help."
+      }
+    ],
+    "progress_timeline": [
+      {
+        "stage": "Captured",
+        "label": "Radio Call Captured",
+        "detail": "Received from Baofeng Operator and transcribed.",
+        "timestamp": "2026-12-10T04:43:42.606Z"
+      },
+      {
+        "stage": "Classified",
+        "label": "Classified as General Field Update",
+        "detail": "Priority 55 (Critical) at Eluru Please Help Please Help.",
+        "timestamp": "2026-12-10T04:43:42.606Z"
+      },
+      {
+        "stage": "Reported",
+        "label": "Reported to 1 Department(s)",
+        "detail": "District Emergency Operations Center (DEOC)",
+        "timestamp": "2026-12-10T04:43:42.606Z"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "incident_type": "General Field Update",
+    "description": "General Field Update reported at Eluru Please Help Please Help.  Required units: None.",
+    "location": "Eluru Please Help Please Help",
+    "latitude": 16.7107,
+    "longitude": 81.0952,
+    "location_confidence": "High",
+    "people_affected": 0,
+    "people_injured": 0,
+    "people_missing": 0,
+    "deaths": 0,
+    "resources_required": [],
+    "severity": "Critical",
+    "priority_score": 55,
+    "priority_level": "Medium",
+    "priority_factors": [
+      "+50 Critical incident tier",
+      "+5 SOS / Mayday emergency confirmed"
+    ],
+    "source": "Baofeng Operator",
+    "source_confidence": 0.75,
+    "source_credibility": "Medium",
+    "sos_detected": true,
+    "transcript": "action reporting at Eluru please help please help over",
+    "status": "New",
+    "created_at": "2026-12-10T04:43:42.035Z",
+    "updated_at": "2026-12-10T04:43:42.035Z",
+    "department_reports": [
+      {
+        "id": "dept-1796878300978-1",
+        "department": "District Emergency Operations Center (DEOC)",
+        "status": "Reported",
+        "reported_at": "2026-12-10T04:43:42.035Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO DISTRICT EMERGENCY OPERATIONS CENTER (DEOC): General Field Update at Eluru Please Help Please Help."
+      }
+    ],
+    "progress_timeline": [
+      {
+        "stage": "Captured",
+        "label": "Radio Call Captured",
+        "detail": "Received from Baofeng Operator and transcribed.",
+        "timestamp": "2026-12-10T04:43:42.035Z"
+      },
+      {
+        "stage": "Classified",
+        "label": "Classified as General Field Update",
+        "detail": "Priority 55 (Critical) at Eluru Please Help Please Help.",
+        "timestamp": "2026-12-10T04:43:42.035Z"
+      },
+      {
+        "stage": "Reported",
+        "label": "Reported to 1 Department(s)",
+        "detail": "District Emergency Operations Center (DEOC)",
+        "timestamp": "2026-12-10T04:43:42.035Z"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "incident_type": "unknown",
+    "description": "Radio check or termination of transmission.",
+    "location": "Unspecified Location",
+    "latitude": null,
+    "longitude": null,
+    "location_confidence": "Unresolved",
+    "people_affected": 0,
+    "people_injured": 0,
+    "people_missing": 0,
+    "deaths": 0,
+    "resources_required": [],
+    "severity": "Medium",
+    "priority_score": 20,
+    "priority_level": "Low",
+    "priority_factors": [
+      "+20 Medium operational priority"
+    ],
+    "source": "Baofeng Operator",
+    "source_confidence": 0.75,
+    "source_credibility": "Medium",
+    "sos_detected": false,
+    "transcript": "over",
+    "status": "New",
+    "created_at": "2026-12-10T04:43:41.809Z",
+    "updated_at": "2026-12-10T04:43:41.809Z",
+    "department_reports": [
+      {
+        "id": "dept-1796878300978-1",
+        "department": "Police & Law Enforcement",
+        "status": "Reported",
+        "reported_at": "2026-12-10T04:43:41.809Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO POLICE & LAW ENFORCEMENT: unknown at Unspecified Location."
+      },
+      {
+        "id": "dept-1796878300978-2",
+        "department": "District Emergency Operations Center (DEOC)",
+        "status": "Reported",
+        "reported_at": "2026-12-10T04:43:41.809Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO DISTRICT EMERGENCY OPERATIONS CENTER (DEOC): unknown at Unspecified Location."
+      }
+    ],
+    "progress_timeline": [
+      {
+        "stage": "Captured",
+        "label": "Radio Call Captured",
+        "detail": "Received from Baofeng Operator and transcribed.",
+        "timestamp": "2026-12-10T04:43:41.809Z"
+      },
+      {
+        "stage": "Classified",
+        "label": "Classified as unknown",
+        "detail": "Priority 20 (Medium) at Unspecified Location.",
+        "timestamp": "2026-12-10T04:43:41.809Z"
+      },
+      {
+        "stage": "Reported",
+        "label": "Reported to 2 Department(s)",
+        "detail": "Police & Law Enforcement, District Emergency Operations Center (DEOC)",
+        "timestamp": "2026-12-10T04:43:41.809Z"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "incident_type": "unknown",
+    "description": "Caller is asking for help.",
+    "location": "Unspecified Location",
+    "latitude": null,
+    "longitude": null,
+    "location_confidence": "Unresolved",
+    "people_affected": 0,
+    "people_injured": 0,
+    "people_missing": 0,
+    "deaths": 0,
+    "resources_required": [],
+    "severity": "Critical",
+    "priority_score": 55,
+    "priority_level": "Medium",
+    "priority_factors": [
+      "+50 Critical incident tier",
+      "+5 SOS / Mayday emergency confirmed"
+    ],
+    "source": "Baofeng Operator",
+    "source_confidence": 0.75,
+    "source_credibility": "Medium",
+    "sos_detected": true,
+    "transcript": "help over",
+    "status": "New",
+    "created_at": "2026-12-10T04:43:41.467Z",
+    "updated_at": "2026-12-10T04:43:41.467Z",
+    "department_reports": [
+      {
+        "id": "dept-1796878300978-1",
+        "department": "District Emergency Operations Center (DEOC)",
+        "status": "Reported",
+        "reported_at": "2026-12-10T04:43:41.467Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO DISTRICT EMERGENCY OPERATIONS CENTER (DEOC): unknown at Unspecified Location."
+      }
+    ],
+    "progress_timeline": [
+      {
+        "stage": "Captured",
+        "label": "Radio Call Captured",
+        "detail": "Received from Baofeng Operator and transcribed.",
+        "timestamp": "2026-12-10T04:43:41.467Z"
+      },
+      {
+        "stage": "Classified",
+        "label": "Classified as unknown",
+        "detail": "Priority 55 (Critical) at Unspecified Location.",
+        "timestamp": "2026-12-10T04:43:41.467Z"
+      },
+      {
+        "stage": "Reported",
+        "label": "Reported to 1 Department(s)",
+        "detail": "District Emergency Operations Center (DEOC)",
+        "timestamp": "2026-12-10T04:43:41.467Z"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "incident_type": "Fire",
+    "description": "Fire reported at Eluru Main Bridge, Eluru.  Required units: Fire Service, Ambulance.",
+    "location": "Eluru Main Bridge, Eluru",
+    "latitude": 16.7107,
+    "longitude": 81.0952,
+    "location_confidence": "High",
+    "people_affected": 0,
+    "people_injured": 0,
+    "people_missing": 0,
+    "deaths": 0,
+    "resources_required": [
+      "Fire Service",
+      "Ambulance"
+    ],
+    "severity": "Critical",
+    "priority_score": 75,
+    "priority_level": "High",
+    "priority_factors": [
+      "+50 Critical incident tier",
+      "+15 Rapid-escalation hazard (Fire)",
+      "+5 Multi-agency emergency resources required (Fire Service, Ambulance)",
+      "+5 SOS / Mayday emergency confirmed"
+    ],
+    "source": "OP-007",
+    "source_confidence": 0.95,
+    "source_credibility": "High",
+    "sos_detected": true,
+    "transcript": "Control, we have a major fire near Eluru Main Bridge. Around twenty people are affected and multiple trapped near the west pillar. We need fire service and ambulance immediately! Over.",
+    "status": "New",
+    "created_at": "2026-09-15T16:38:50.116Z",
+    "updated_at": "2026-09-15T16:38:50.116Z",
+    "department_reports": [
+      {
+        "id": "dept-1796878300978-1",
+        "department": "Fire & Rescue Department",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:38:50.116Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO FIRE & RESCUE DEPARTMENT: Fire at Eluru Main Bridge, Eluru."
+      },
+      {
+        "id": "dept-1796878300978-2",
+        "department": "Emergency Medical Services (EMS)",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:38:50.116Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO EMERGENCY MEDICAL SERVICES (EMS): Fire at Eluru Main Bridge, Eluru."
+      },
+      {
+        "id": "dept-1796878300978-3",
+        "department": "Police & Law Enforcement",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:38:50.116Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO POLICE & LAW ENFORCEMENT: Fire at Eluru Main Bridge, Eluru."
+      },
+      {
+        "id": "dept-1796878300978-4",
+        "department": "Traffic Police & Highway Patrol",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:38:50.116Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO TRAFFIC POLICE & HIGHWAY PATROL: Fire at Eluru Main Bridge, Eluru."
+      },
+      {
+        "id": "dept-1796878300978-5",
+        "department": "Disaster Response Force (NDRF / SDRF)",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:38:50.116Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO DISASTER RESPONSE FORCE (NDRF / SDRF): Fire at Eluru Main Bridge, Eluru."
+      },
+      {
+        "id": "dept-1796878300978-6",
+        "department": "District Emergency Operations Center (DEOC)",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:38:50.116Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO DISTRICT EMERGENCY OPERATIONS CENTER (DEOC): Fire at Eluru Main Bridge, Eluru."
+      }
+    ],
+    "progress_timeline": [
+      {
+        "stage": "Captured",
+        "label": "Radio Call Captured",
+        "detail": "Received from OP-007 and transcribed.",
+        "timestamp": "2026-09-15T16:38:50.116Z"
+      },
+      {
+        "stage": "Classified",
+        "label": "Classified as Fire",
+        "detail": "Priority 75 (Critical) at Eluru Main Bridge, Eluru.",
+        "timestamp": "2026-09-15T16:38:50.116Z"
+      },
+      {
+        "stage": "Reported",
+        "label": "Reported to 6 Department(s)",
+        "detail": "Fire & Rescue Department, Emergency Medical Services (EMS), Police & Law Enforcement, Traffic Police & Highway Patrol, Disaster Response Force (NDRF / SDRF), District Emergency Operations Center (DEOC)",
+        "timestamp": "2026-09-15T16:38:50.116Z"
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "incident_type": "Fire",
+    "description": "Major structural fire reported near bridge with multiple civilians trapped in perimeter.",
+    "location": "Eluru Main Bridge",
+    "latitude": 16.7107,
+    "longitude": 81.0952,
+    "location_confidence": "High",
+    "people_affected": 20,
+    "people_injured": 4,
+    "people_missing": 0,
+    "deaths": 0,
+    "resources_required": [
+      "Fire Service",
+      "Ambulance"
+    ],
+    "severity": "Critical",
+    "priority_score": 95,
+    "priority_level": "Critical",
+    "priority_factors": [
+      "+50 Critical incident tier",
+      "+25 Mass casualty scale (20+ people affected)",
+      "+15 Rapid-escalation hazard (Fire)",
+      "+5 Multi-agency emergency resources required (Fire Service, Ambulance)"
+    ],
+    "source": "OP-007",
+    "source_confidence": 0.95,
+    "source_credibility": "High",
+    "sos_detected": true,
+    "transcript": "Control, we have a fire near the main bridge. Around twenty people are affected. We need fire service and ambulance immediately. Over.",
+    "status": "New",
+    "created_at": "2026-09-15T16:32:39.608Z",
+    "updated_at": "2026-09-15T16:32:39.608Z",
+    "department_reports": [
+      {
+        "id": "dept-1796878300978-1",
+        "department": "Fire & Rescue Department",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:32:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO FIRE & RESCUE DEPARTMENT: Fire at Eluru Main Bridge (20 affected, 4 injured)."
+      },
+      {
+        "id": "dept-1796878300978-2",
+        "department": "Emergency Medical Services (EMS)",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:32:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO EMERGENCY MEDICAL SERVICES (EMS): Fire at Eluru Main Bridge (20 affected, 4 injured)."
+      },
+      {
+        "id": "dept-1796878300978-3",
+        "department": "Police & Law Enforcement",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:32:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO POLICE & LAW ENFORCEMENT: Fire at Eluru Main Bridge (20 affected, 4 injured)."
+      },
+      {
+        "id": "dept-1796878300978-4",
+        "department": "Traffic Police & Highway Patrol",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:32:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO TRAFFIC POLICE & HIGHWAY PATROL: Fire at Eluru Main Bridge (20 affected, 4 injured)."
+      },
+      {
+        "id": "dept-1796878300978-5",
+        "department": "District Emergency Operations Center (DEOC)",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:32:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO DISTRICT EMERGENCY OPERATIONS CENTER (DEOC): Fire at Eluru Main Bridge (20 affected, 4 injured)."
+      }
+    ],
+    "progress_timeline": [
+      {
+        "stage": "Captured",
+        "label": "Radio Call Captured",
+        "detail": "Received from OP-007 and transcribed.",
+        "timestamp": "2026-09-15T16:32:39.608Z"
+      },
+      {
+        "stage": "Classified",
+        "label": "Classified as Fire",
+        "detail": "Priority 95 (Critical) at Eluru Main Bridge.",
+        "timestamp": "2026-09-15T16:32:39.608Z"
+      },
+      {
+        "stage": "Reported",
+        "label": "Reported to 5 Department(s)",
+        "detail": "Fire & Rescue Department, Emergency Medical Services (EMS), Police & Law Enforcement, Traffic Police & Highway Patrol, District Emergency Operations Center (DEOC)",
+        "timestamp": "2026-09-15T16:32:39.608Z"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "incident_type": "Flood",
+    "description": "Severe waterlogging and breach near the main river bridge causing stranded vehicles.",
+    "location": "Eluru Main Bridge",
+    "latitude": 16.7107,
+    "longitude": 81.0952,
+    "location_confidence": "High",
+    "people_affected": 10,
+    "people_injured": 1,
+    "people_missing": 0,
+    "deaths": 0,
+    "resources_required": [
+      "Rescue Team",
+      "Police Unit"
+    ],
+    "severity": "High",
+    "priority_score": 75,
+    "priority_level": "High",
+    "priority_factors": [
+      "+35 High severity situation",
+      "+18 10+ people affected",
+      "+12 Structural / Disaster category (Flood)",
+      "+5 Multi-agency emergency resources required",
+      "+5 SOS / Mayday emergency confirmed"
+    ],
+    "source": "OP-007",
+    "source_confidence": 0.95,
+    "source_credibility": "High",
+    "sos_detected": true,
+    "transcript": "Control, flood water overflowing near Eluru Main Bridge. Ten people trapped in vehicles, requesting immediate rescue boats and police cordon. Over.",
+    "status": "New",
+    "created_at": "2026-09-15T16:14:39.608Z",
+    "updated_at": "2026-09-15T16:14:39.608Z",
+    "department_reports": [
+      {
+        "id": "dept-1796878300978-1",
+        "department": "Emergency Medical Services (EMS)",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:14:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO EMERGENCY MEDICAL SERVICES (EMS): Flood at Eluru Main Bridge (10 affected, 1 injured)."
+      },
+      {
+        "id": "dept-1796878300978-2",
+        "department": "Police & Law Enforcement",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:14:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO POLICE & LAW ENFORCEMENT: Flood at Eluru Main Bridge (10 affected, 1 injured)."
+      },
+      {
+        "id": "dept-1796878300978-3",
+        "department": "Traffic Police & Highway Patrol",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:14:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO TRAFFIC POLICE & HIGHWAY PATROL: Flood at Eluru Main Bridge (10 affected, 1 injured)."
+      },
+      {
+        "id": "dept-1796878300978-4",
+        "department": "Disaster Response Force (NDRF / SDRF)",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:14:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO DISASTER RESPONSE FORCE (NDRF / SDRF): Flood at Eluru Main Bridge (10 affected, 1 injured)."
+      },
+      {
+        "id": "dept-1796878300978-5",
+        "department": "Municipal & Public Works Department",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:14:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO MUNICIPAL & PUBLIC WORKS DEPARTMENT: Flood at Eluru Main Bridge (10 affected, 1 injured)."
+      },
+      {
+        "id": "dept-1796878300978-6",
+        "department": "District Emergency Operations Center (DEOC)",
+        "status": "Reported",
+        "reported_at": "2026-09-15T16:14:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO DISTRICT EMERGENCY OPERATIONS CENTER (DEOC): Flood at Eluru Main Bridge (10 affected, 1 injured)."
+      }
+    ],
+    "progress_timeline": [
+      {
+        "stage": "Captured",
+        "label": "Radio Call Captured",
+        "detail": "Received from OP-007 and transcribed.",
+        "timestamp": "2026-09-15T16:14:39.608Z"
+      },
+      {
+        "stage": "Classified",
+        "label": "Classified as Flood",
+        "detail": "Priority 75 (High) at Eluru Main Bridge.",
+        "timestamp": "2026-09-15T16:14:39.608Z"
+      },
+      {
+        "stage": "Reported",
+        "label": "Reported to 6 Department(s)",
+        "detail": "Emergency Medical Services (EMS), Police & Law Enforcement, Traffic Police & Highway Patrol, Disaster Response Force (NDRF / SDRF), Municipal & Public Works Department, District Emergency Operations Center (DEOC)",
+        "timestamp": "2026-09-15T16:14:39.608Z"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "incident_type": "VVIP Movement",
+    "description": "State dignitary convoy passing through Delhi central sector protocol corridor.",
+    "location": "Connaught Place, New Delhi",
+    "latitude": 28.6304,
+    "longitude": 77.2177,
+    "location_confidence": "High",
+    "people_affected": 0,
+    "people_injured": 0,
+    "people_missing": 0,
+    "deaths": 0,
+    "resources_required": [
+      "Police Unit"
+    ],
+    "severity": "High",
+    "priority_score": 68,
+    "priority_level": "High",
+    "priority_factors": [
+      "+35 High severity situation",
+      "+10 VVIP Security route coordination",
+      "+15 Protocol route clearance"
+    ],
+    "source": "PCR-12",
+    "source_confidence": 0.92,
+    "source_credibility": "High",
+    "sos_detected": false,
+    "transcript": "Base, this is PCR-12. VVIP convoy has entered Connaught Place outer circle. Route clear, all intersections secured. Over.",
+    "status": "In Progress",
+    "created_at": "2026-09-15T15:48:39.608Z",
+    "updated_at": "2026-09-15T15:48:39.608Z",
+    "department_reports": [
+      {
+        "id": "dept-1796878300978-1",
+        "department": "Police & Law Enforcement",
+        "status": "Reported",
+        "reported_at": "2026-09-15T15:48:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO POLICE & LAW ENFORCEMENT: VVIP Movement at Connaught Place, New Delhi."
+      },
+      {
+        "id": "dept-1796878300978-2",
+        "department": "Traffic Police & Highway Patrol",
+        "status": "Reported",
+        "reported_at": "2026-09-15T15:48:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO TRAFFIC POLICE & HIGHWAY PATROL: VVIP Movement at Connaught Place, New Delhi."
+      }
+    ],
+    "progress_timeline": [
+      {
+        "stage": "Captured",
+        "label": "Radio Call Captured",
+        "detail": "Received from PCR-12 and transcribed.",
+        "timestamp": "2026-09-15T15:48:39.608Z"
+      },
+      {
+        "stage": "Classified",
+        "label": "Classified as VVIP Movement",
+        "detail": "Priority 68 (High) at Connaught Place, New Delhi.",
+        "timestamp": "2026-09-15T15:48:39.608Z"
+      },
+      {
+        "stage": "Reported",
+        "label": "Reported to 2 Department(s)",
+        "detail": "Police & Law Enforcement, Traffic Police & Highway Patrol",
+        "timestamp": "2026-09-15T15:48:39.608Z"
+      },
+      {
+        "stage": "In Progress",
+        "label": "Status: In Progress",
+        "detail": "Response progressed to In Progress.",
+        "timestamp": "2026-09-15T15:48:39.608Z"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "incident_type": "Chemical Incident",
+    "description": "Industrial ammonia pipeline leak detected near shipping terminal. Chemical hazard cordon active.",
+    "location": "London Bridge",
+    "latitude": 51.5079,
+    "longitude": -0.0877,
+    "location_confidence": "High",
+    "people_affected": 15,
+    "people_injured": 3,
+    "people_missing": 0,
+    "deaths": 0,
+    "resources_required": [
+      "Hazmat Unit",
+      "Fire Service",
+      "Ambulance"
+    ],
+    "severity": "Critical",
+    "priority_score": 92,
+    "priority_level": "Critical",
+    "priority_factors": [
+      "+50 Critical incident tier",
+      "+18 10+ people affected",
+      "+15 Rapid-escalation hazard (Chemical Incident)",
+      "+5 Multi-agency emergency resources required",
+      "+4 Toxic vapor exposure"
+    ],
+    "source": "HQ",
+    "source_confidence": 0.98,
+    "source_credibility": "High",
+    "sos_detected": true,
+    "transcript": "Mayday Mayday, industrial tank leak near London Bridge terminal. Fumes spreading, fifteen people affected. Request hazmat unit and ambulances now! Over.",
+    "status": "Dispatched",
+    "created_at": "2026-09-15T15:23:39.608Z",
+    "updated_at": "2026-09-15T15:23:39.608Z",
+    "department_reports": [
+      {
+        "id": "dept-1796878300978-1",
+        "department": "Fire & Rescue Department",
+        "status": "Reported",
+        "reported_at": "2026-09-15T15:23:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO FIRE & RESCUE DEPARTMENT: Chemical Incident at London Bridge (15 affected, 3 injured)."
+      },
+      {
+        "id": "dept-1796878300978-2",
+        "department": "Emergency Medical Services (EMS)",
+        "status": "Reported",
+        "reported_at": "2026-09-15T15:23:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO EMERGENCY MEDICAL SERVICES (EMS): Chemical Incident at London Bridge (15 affected, 3 injured)."
+      },
+      {
+        "id": "dept-1796878300978-3",
+        "department": "Traffic Police & Highway Patrol",
+        "status": "Reported",
+        "reported_at": "2026-09-15T15:23:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO TRAFFIC POLICE & HIGHWAY PATROL: Chemical Incident at London Bridge (15 affected, 3 injured)."
+      },
+      {
+        "id": "dept-1796878300978-4",
+        "department": "Hazmat & Pollution Control",
+        "status": "Reported",
+        "reported_at": "2026-09-15T15:23:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO HAZMAT & POLLUTION CONTROL: Chemical Incident at London Bridge (15 affected, 3 injured)."
+      },
+      {
+        "id": "dept-1796878300978-5",
+        "department": "District Emergency Operations Center (DEOC)",
+        "status": "Reported",
+        "reported_at": "2026-09-15T15:23:39.608Z",
+        "channel": "Automated Radio-to-Dispatch Bridge",
+        "summary": "ALERT DISPATCHED TO DISTRICT EMERGENCY OPERATIONS CENTER (DEOC): Chemical Incident at London Bridge (15 affected, 3 injured)."
+      }
+    ],
+    "progress_timeline": [
+      {
+        "stage": "Captured",
+        "label": "Radio Call Captured",
+        "detail": "Received from HQ and transcribed.",
+        "timestamp": "2026-09-15T15:23:39.608Z"
+      },
+      {
+        "stage": "Classified",
+        "label": "Classified as Chemical Incident",
+        "detail": "Priority 92 (Critical) at London Bridge.",
+        "timestamp": "2026-09-15T15:23:39.608Z"
+      },
+      {
+        "stage": "Reported",
+        "label": "Reported to 5 Department(s)",
+        "detail": "Fire & Rescue Department, Emergency Medical Services (EMS), Traffic Police & Highway Patrol, Hazmat & Pollution Control, District Emergency Operations Center (DEOC)",
+        "timestamp": "2026-09-15T15:23:39.608Z"
+      },
+      {
+        "stage": "Dispatched",
+        "label": "Status: Dispatched",
+        "detail": "Response progressed to Dispatched.",
+        "timestamp": "2026-09-15T15:23:39.608Z"
+      }
+    ]
+  }
+]

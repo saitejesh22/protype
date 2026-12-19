@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* Leaflet dark popup customization */
+.dark-map-popup .leaflet-popup-content-wrapper {
+  background: #020617;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7);
+  padding: 2px;
+}
+
+.dark-map-popup .leaflet-popup-tip {
+  background: #020617;
+  border: 1px solid #334155;
+}
+
+.custom-map-marker {
+  background: transparent;
+  border: none;
+}
