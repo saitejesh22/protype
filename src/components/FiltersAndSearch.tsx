@@ -1,6 +1,7 @@
-import React from "react";
+﻿import React from "react";
 import { Search, Filter, BellRing, X } from "lucide-react";
 import { FilterState } from "../types";
+import { useLanguage } from "../utils/LanguageContext";
 
 interface FiltersAndSearchProps {
   filters: FilterState;
@@ -18,6 +19,41 @@ export const FiltersAndSearch: React.FC<FiltersAndSearchProps> = ({
   incidentTypes,
   statusCounts
 }) => {
+  const { language } = useLanguage();
+
+  const t = {
+    en: {
+      search: "Search by location, keyword, callsign, transcript...",
+      sos: "SOS Only",
+      allTypes: "All Incident Types",
+      reset: "Reset",
+      severity: "Severity:",
+      status: "Status:",
+      severityValues: { All: "All", Critical: "Critical", High: "High", Medium: "Medium", Low: "Low" },
+      statusValues: { All: "All", New: "New", Acknowledged: "Acknowledged", Dispatched: "Dispatched", "In Progress": "In Progress", Resolved: "Resolved" }
+    },
+    te: {
+      search: "ప్రదేశం, కీవర్డ్, కాల్‌సైన్, సందేశం ద్వారా వెతకండి...",
+      sos: "SOS మాత్రమే",
+      allTypes: "అన్ని ఘటనల రకాలు",
+      reset: "రీసెట్",
+      severity: "తీవ్రత:",
+      status: "స్థితి:",
+      severityValues: { All: "అన్నీ", Critical: "అత్యంత తీవ్రం", High: "అధికం", Medium: "మధ్యస్థం", Low: "తక్కువ" },
+      statusValues: { All: "అన్నీ", New: "కొత్తవి", Acknowledged: "అంగీకరించినవి", Dispatched: "పంపినవి", "In Progress": "కొనసాగుతున్నవి", Resolved: "పరిష్కరించినవి" }
+    },
+    hi: {
+      search: "स्थान, कीवर्ड, कॉलसाइन, संदेश खोजें...",
+      sos: "केवल SOS",
+      allTypes: "सभी घटना प्रकार",
+      reset: "रीसेट",
+      severity: "गंभीरता:",
+      status: "स्थिति:",
+      severityValues: { All: "सभी", Critical: "गंभीर", High: "उच्च", Medium: "मध्यम", Low: "कम" },
+      statusValues: { All: "सभी", New: "नई", Acknowledged: "स्वीकृत", Dispatched: "भेजी गई", "In Progress": "जारी", Resolved: "हल की गई" }
+    }
+  }[language];
+
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onFilterChange({ ...filters, search: e.target.value });
   };
@@ -30,8 +66,8 @@ export const FiltersAndSearch: React.FC<FiltersAndSearchProps> = ({
     onFilterChange({ ...filters, status: st });
   };
 
-  const handleTypeChange = (t: string) => {
-    onFilterChange({ ...filters, incident_type: t });
+  const handleTypeChange = (type: string) => {
+    onFilterChange({ ...filters, incident_type: type });
   };
 
   const handleSosToggle = () => {
@@ -60,7 +96,6 @@ export const FiltersAndSearch: React.FC<FiltersAndSearchProps> = ({
 
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-3.5 flex flex-col gap-3 font-mono text-xs">
-      {/* Top row: Search Bar & SOS toggle & Clear */}
       <div className="flex flex-col sm:flex-row items-center gap-2">
         <div className="relative flex-1 w-full">
           <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -69,12 +104,11 @@ export const FiltersAndSearch: React.FC<FiltersAndSearchProps> = ({
             type="text"
             value={filters.search}
             onChange={handleSearchChange}
-            placeholder="Search by location, keyword, callsign, transcript..."
+            placeholder={t.search}
             className="w-full pl-9 pr-4 py-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
           />
         </div>
 
-        {/* SOS only button */}
         <button
           id="filter-sos-btn"
           onClick={handleSosToggle}
@@ -85,21 +119,18 @@ export const FiltersAndSearch: React.FC<FiltersAndSearchProps> = ({
           }`}
         >
           <BellRing className={`w-3.5 h-3.5 ${filters.sos ? "text-rose-400 animate-bounce" : ""}`} />
-          <span>SOS Only</span>
+          <span>{t.sos}</span>
         </button>
 
-        {/* Incident Type Select */}
         <select
           id="filter-type-select"
           value={filters.incident_type}
           onChange={(e) => handleTypeChange(e.target.value)}
           className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 font-bold focus:outline-none focus:border-amber-500 shrink-0 w-full sm:w-auto"
         >
-          <option value="All">All Incident Types</option>
+          <option value="All">{t.allTypes}</option>
           {incidentTypes.map((type) => (
-            <option key={type} value={type}>
-              {type}
-            </option>
+            <option key={type} value={type}>{type}</option>
           ))}
         </select>
 
@@ -107,21 +138,19 @@ export const FiltersAndSearch: React.FC<FiltersAndSearchProps> = ({
           <button
             onClick={handleClearFilters}
             className="flex items-center gap-1 px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition-colors shrink-0"
-            title="Reset filters"
+            title={t.reset}
           >
             <X className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">Reset</span>
+            <span className="hidden md:inline">{t.reset}</span>
           </button>
         )}
       </div>
 
-      {/* Bottom row: Severity & Status Pills */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/60">
-        {/* Severity pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
           <span className="text-slate-500 mr-1 flex items-center gap-1">
             <Filter className="w-3 h-3" />
-            <span>Severity:</span>
+            <span>{t.severity}</span>
           </span>
           {SEVERITIES.map((sev) => (
             <button
@@ -133,14 +162,13 @@ export const FiltersAndSearch: React.FC<FiltersAndSearchProps> = ({
                   : "text-slate-400 hover:text-slate-200 bg-slate-950/60 border border-slate-800/80"
               }`}
             >
-              {sev}
+              {t.severityValues[sev as keyof typeof t.severityValues]}
             </button>
           ))}
         </div>
 
-        {/* Status pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
-          <span className="text-slate-500 mr-1">Status:</span>
+          <span className="text-slate-500 mr-1">{t.status}</span>
           {STATUSES.map((st) => {
             const count = statusCounts?.[st];
             return (
@@ -153,7 +181,7 @@ export const FiltersAndSearch: React.FC<FiltersAndSearchProps> = ({
                     : "text-slate-400 hover:text-slate-200 bg-slate-950/60 border border-slate-800/80"
                 }`}
               >
-                <span>{st}</span>
+                <span>{t.statusValues[st as keyof typeof t.statusValues]}</span>
                 {typeof count === "number" && (
                   <span className="text-[10px] opacity-80">({count})</span>
                 )}

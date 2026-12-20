@@ -1,6 +1,7 @@
-import React from "react";
+﻿import React from "react";
 import { AlertOctagon, Flame, ShieldAlert, Activity, BellRing, Calendar } from "lucide-react";
 import { Stats } from "../types";
+import { useLanguage } from "../utils/LanguageContext";
 
 interface KpiMetricsProps {
   stats: Stats | null;
@@ -8,12 +9,59 @@ interface KpiMetricsProps {
 }
 
 export const KpiMetrics: React.FC<KpiMetricsProps> = ({ stats, onFilterClick }) => {
+  const { language } = useLanguage();
+
+  const translations = {
+    en: {
+      total: "Total Incidents",
+      totalSub: "Logged across frequencies",
+      critical: "Critical Incidents",
+      criticalSub: "Priority 85+ / Mass hazard",
+      high: "High Priority",
+      highSub: "Priority 65-84 / Rapid response",
+      active: "Active Incidents",
+      activeSub: "New / Ack / Dispatched / In Progress",
+      sos: "SOS Alerts",
+      sosSub: "Mayday / Immediate danger",
+      today: "Today's Transmissions",
+      todaySub: "Detected last 24 hours"
+    },
+    te: {
+      total: "మొత్తం ఘటనలు",
+      totalSub: "అన్ని ఫ్రీక్వెన్సీలలో నమోదైనవి",
+      critical: "అత్యంత ప్రమాదకర ఘటనలు",
+      criticalSub: "ప్రాధాన్యత 85+ / భారీ ప్రమాదం",
+      high: "అధిక ప్రాధాన్యత",
+      highSub: "ప్రాధాన్యత 65-84 / వేగవంతమైన స్పందన",
+      active: "ప్రస్తుతం కొనసాగుతున్న ఘటనలు",
+      activeSub: "కొత్తవి / అంగీకరించినవి / పంపినవి / కొనసాగుతున్నవి",
+      sos: "అత్యవసర SOS హెచ్చరికలు",
+      sosSub: "మేడే / తక్షణ ప్రమాదం",
+      today: "నేటి ప్రసారాలు",
+      todaySub: "గత 24 గంటల్లో గుర్తించినవి"
+    },
+    hi: {
+      total: "कुल घटनाएँ",
+      totalSub: "सभी फ्रीक्वेंसी पर दर्ज",
+      critical: "गंभीर घटनाएँ",
+      criticalSub: "प्राथमिकता 85+ / बड़ा खतरा",
+      high: "उच्च प्राथमिकता",
+      highSub: "प्राथमिकता 65-84 / त्वरित प्रतिक्रिया",
+      active: "सक्रिय घटनाएँ",
+      activeSub: "नई / स्वीकृत / भेजी गई / जारी",
+      sos: "SOS अलर्ट",
+      sosSub: "मेडे / तत्काल खतरा",
+      today: "आज के प्रसारण",
+      todaySub: "पिछले 24 घंटों में पहचाने गए"
+    }
+  }[language];
+
   const cards = [
     {
       id: "kpi-total",
-      label: "Total Incidents",
+      label: translations.total,
       value: stats?.total ?? 0,
-      subtext: "Logged across frequencies",
+      subtext: translations.totalSub,
       icon: <Activity className="w-5 h-5 text-indigo-400" />,
       border: "border-slate-800",
       textColor: "text-slate-100",
@@ -23,9 +71,9 @@ export const KpiMetrics: React.FC<KpiMetricsProps> = ({ stats, onFilterClick }) 
     },
     {
       id: "kpi-critical",
-      label: "Critical Incidents",
+      label: translations.critical,
       value: stats?.critical ?? 0,
-      subtext: "Priority 85+ / Mass hazard",
+      subtext: translations.criticalSub,
       icon: <Flame className="w-5 h-5 text-rose-500 animate-pulse" />,
       border: "border-rose-900/60 bg-rose-950/20",
       textColor: "text-rose-400",
@@ -35,9 +83,9 @@ export const KpiMetrics: React.FC<KpiMetricsProps> = ({ stats, onFilterClick }) 
     },
     {
       id: "kpi-high",
-      label: "High Priority",
+      label: translations.high,
       value: stats?.high ?? 0,
-      subtext: "Priority 65-84 / Rapid response",
+      subtext: translations.highSub,
       icon: <ShieldAlert className="w-5 h-5 text-amber-400" />,
       border: "border-amber-900/50 bg-amber-950/20",
       textColor: "text-amber-300",
@@ -47,9 +95,9 @@ export const KpiMetrics: React.FC<KpiMetricsProps> = ({ stats, onFilterClick }) 
     },
     {
       id: "kpi-active",
-      label: "Active Incidents",
+      label: translations.active,
       value: stats?.active ?? 0,
-      subtext: "New / Ack / Dispatched / In Progress",
+      subtext: translations.activeSub,
       icon: <AlertOctagon className="w-5 h-5 text-sky-400" />,
       border: "border-sky-900/50 bg-sky-950/20",
       textColor: "text-sky-300",
@@ -59,9 +107,9 @@ export const KpiMetrics: React.FC<KpiMetricsProps> = ({ stats, onFilterClick }) 
     },
     {
       id: "kpi-sos",
-      label: "SOS Alerts",
+      label: translations.sos,
       value: stats?.sos ?? 0,
-      subtext: "Mayday / Immediate danger",
+      subtext: translations.sosSub,
       icon: <BellRing className="w-5 h-5 text-rose-400 animate-bounce" />,
       border: "border-rose-800/80 bg-rose-950/30",
       textColor: "text-rose-400 font-black",
@@ -71,9 +119,9 @@ export const KpiMetrics: React.FC<KpiMetricsProps> = ({ stats, onFilterClick }) 
     },
     {
       id: "kpi-today",
-      label: "Today's Transmissions",
+      label: translations.today,
       value: stats?.today ?? 0,
-      subtext: "Detected last 24 hours",
+      subtext: translations.todaySub,
       icon: <Calendar className="w-5 h-5 text-emerald-400" />,
       border: "border-emerald-900/40 bg-emerald-950/20",
       textColor: "text-emerald-300",

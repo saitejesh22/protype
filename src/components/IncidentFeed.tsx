@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import {
   Flame,
   AlertTriangle,
@@ -11,6 +11,7 @@ import {
   BellRing
 } from "lucide-react";
 import { Incident } from "../types";
+import { useLanguage } from "../utils/LanguageContext";
 
 interface IncidentFeedProps {
   incidents: Incident[];
@@ -32,6 +33,41 @@ export const IncidentFeed: React.FC<IncidentFeedProps> = ({
   onAcknowledgeIncident
 }) => {
   const [sortBy, setSortBy] = useState<"priority" | "time">("priority");
+
+  const { language } = useLanguage();
+
+  const labels = {
+    en: {
+      title: "Active Incident Stream", records: "Records", sort: "Sort:",
+      priority: "Priority", recent: "Recent", section: "Section",
+      showAll: "Show All", empty: "No incidents currently in the",
+      viewAll: "View All Incidents", affected: "affected", injured: "injured",
+      reported: "Reported:", departments: "depts", more: "more",
+      progress: "Progress:", acknowledged: "depts ack", source: "Source:",
+      acknowledge: "Acknowledge"
+    },
+    te: {
+      title: "à°•à±à°°à°¿à°¯à°¾à°¶à±€à°² à°¸à°‚à°˜à°Ÿà°¨à°² à°¸à°®à°¾à°šà°¾à°°à°‚", records: "à°°à°¿à°•à°¾à°°à±à°¡à±à°²à±", sort: "à°•à±à°°à°®à°‚:",
+      priority: "à°ªà±à°°à°¾à°§à°¾à°¨à±à°¯à°¤", recent: "à°‡à°Ÿà±€à°µà°²à°¿", section: "à°µà°¿à°­à°¾à°—à°‚",
+      showAll: "à°…à°¨à±à°¨à±€ à°šà±‚à°ªà°¿à°‚à°šà±", empty: "à°ªà±à°°à°¸à±à°¤à±à°¤à°‚ à°¸à°‚à°˜à°Ÿà°¨à°²à± à°²à±‡à°µà±:",
+      viewAll: "à°…à°¨à±à°¨à°¿ à°¸à°‚à°˜à°Ÿà°¨à°²à± à°šà±‚à°¡à°‚à°¡à°¿", affected: "à°ªà±à°°à°­à°¾à°µà°¿à°¤à±à°²à±", injured: "à°—à°¾à°¯à°ªà°¡à°¿à°¨à°µà°¾à°°à±",
+      reported: "à°¨à°¿à°µà±‡à°¦à°¿à°‚à°šà°¿à°¨à°µà°¿:", departments: "à°¶à°¾à°–à°²à±", more: "à°®à°°à°¿à°¨à±à°¨à°¿",
+      progress: "à°ªà±à°°à±‹à°—à°¤à°¿:", acknowledged: "à°¶à°¾à°–à°² à°…à°‚à°—à±€à°•à°¾à°°à°‚", source: "à°®à±‚à°²à°‚:",
+      acknowledge: "à°…à°‚à°—à±€à°•à°°à°¿à°‚à°šà±"
+    },
+    hi: {
+      title: "à¤¸à¤•à¥à¤°à¤¿à¤¯ à¤˜à¤Ÿà¤¨à¤¾ à¤¸à¥‚à¤šà¥€", records: "à¤°à¤¿à¤•à¥‰à¤°à¥à¤¡", sort: "à¤•à¥à¤°à¤®:",
+      priority: "à¤ªà¥à¤°à¤¾à¤¥à¤®à¤¿à¤•à¤¤à¤¾", recent: "à¤¹à¤¾à¤²à¤¿à¤¯à¤¾", section: "à¤…à¤¨à¥à¤­à¤¾à¤—",
+      showAll: "à¤¸à¤­à¥€ à¤¦à¤¿à¤–à¤¾à¤à¤‚", empty: "à¤µà¤°à¥à¤¤à¤®à¤¾à¤¨ à¤®à¥‡à¤‚ à¤•à¥‹à¤ˆ à¤˜à¤Ÿà¤¨à¤¾ à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆ:",
+      viewAll: "à¤¸à¤­à¥€ à¤˜à¤Ÿà¤¨à¤¾à¤à¤‚ à¤¦à¥‡à¤–à¥‡à¤‚", affected: "à¤ªà¥à¤°à¤­à¤¾à¤µà¤¿à¤¤", injured: "à¤˜à¤¾à¤¯à¤²",
+      reported: "à¤°à¤¿à¤ªà¥‹à¤°à¥à¤Ÿ à¤•à¤¿à¤¯à¤¾:", departments: "à¤µà¤¿à¤­à¤¾à¤—", more: "à¤”à¤°",
+      progress: "à¤ªà¥à¤°à¤—à¤¤à¤¿:", acknowledged: "à¤µà¤¿à¤­à¤¾à¤— à¤¸à¥à¤µà¥€à¤•à¥ƒà¤¤", source: "à¤¸à¥à¤°à¥‹à¤¤:",
+      acknowledge: "à¤¸à¥à¤µà¥€à¤•à¤¾à¤° à¤•à¤°à¥‡à¤‚"
+    }
+  };
+
+  const t = labels[language];
+
 
   const sortedIncidents = [...incidents].sort((a, b) => {
     if (sortBy === "priority") {
@@ -91,9 +127,9 @@ export const IncidentFeed: React.FC<IncidentFeedProps> = ({
           </div>
           <div>
             <h3 className="text-sm font-bold font-mono text-slate-200 uppercase tracking-wider flex items-center gap-2">
-              <span>Active Incident Stream</span>
+              <span>{t.title}</span>
               <span className="text-xs font-normal text-slate-400 font-mono">
-                ({incidents.length} Records)
+                ({incidents.length} {t.records})
               </span>
             </h3>
           </div>
@@ -103,24 +139,20 @@ export const IncidentFeed: React.FC<IncidentFeedProps> = ({
         <div className="flex items-center gap-1.5 text-xs font-mono">
           <span className="text-slate-500 flex items-center gap-1">
             <ArrowUpDown className="w-3 h-3" />
-            <span>Sort:</span>
+            <span>{t.sort}</span>
           </span>
           <button
             onClick={() => setSortBy("priority")}
             className={`px-2 py-0.5 rounded ${
               sortBy === "priority" ? "bg-amber-500/20 text-amber-300 border border-amber-500/40" : "text-slate-400 hover:text-slate-200"
             }`}
-          >
-            Priority
-          </button>
+          >{t.priority}</button>
           <button
             onClick={() => setSortBy("time")}
             className={`px-2 py-0.5 rounded ${
               sortBy === "time" ? "bg-amber-500/20 text-amber-300 border border-amber-500/40" : "text-slate-400 hover:text-slate-200"
             }`}
-          >
-            Recent
-          </button>
+          >{t.recent}</button>
         </div>
       </div>
 
@@ -130,7 +162,7 @@ export const IncidentFeed: React.FC<IncidentFeedProps> = ({
           <div className="flex items-center gap-2 min-w-0">
             <span className="w-2 h-2 rounded-full bg-indigo-400 shrink-0" />
             <span className="font-bold text-indigo-200 uppercase tracking-wider truncate">
-              {activeStatusFilter} Section ({sortedIncidents.length})
+              {activeStatusFilter} {t.section} ({sortedIncidents.length})
             </span>
           </div>
           {onClearStatusFilter && (
@@ -139,7 +171,7 @@ export const IncidentFeed: React.FC<IncidentFeedProps> = ({
               onClick={onClearStatusFilter}
               className="text-[11px] text-indigo-300 hover:text-white underline shrink-0"
             >
-              Show All
+              {t.showAll}
             </button>
           )}
         </div>
@@ -150,7 +182,7 @@ export const IncidentFeed: React.FC<IncidentFeedProps> = ({
         {sortedIncidents.length === 0 ? (
           <div className="py-12 px-4 text-center text-slate-400 font-mono text-xs space-y-2">
             <div>
-              No incidents currently in the <strong className="text-slate-200">{activeStatusFilter}</strong> section.
+              {t.empty} <strong className="text-slate-200">{activeStatusFilter}</strong>.
             </div>
             {activeStatusFilter !== "All" && onClearStatusFilter && (
               <button
@@ -158,7 +190,7 @@ export const IncidentFeed: React.FC<IncidentFeedProps> = ({
                 onClick={onClearStatusFilter}
                 className="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-[11px]"
               >
-                View All Incidents
+                {t.viewAll}
               </button>
             )}
           </div>
@@ -213,18 +245,18 @@ export const IncidentFeed: React.FC<IncidentFeedProps> = ({
                   <div className="flex items-center gap-1.5 text-slate-400">
                     <Users className="w-3 h-3 text-slate-500" />
                     <span>
-                      <strong className="text-amber-300">{inc.people_affected}</strong> affected
+                      <strong className="text-amber-300">{inc.people_affected}</strong> {t.affected}
                     </span>
                     {inc.people_injured > 0 && (
                       <span className="text-rose-400 font-semibold">
-                        • {inc.people_injured} injured
+                        â€¢ {inc.people_injured} {t.injured}
                       </span>
                     )}
                   </div>
 
                   {/* Priority Pill */}
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] text-slate-500">PRIORITY:</span>
+                    <span className="text-[10px] text-slate-500">{t.priority.toUpperCase()}:</span>
                     <span className={`text-sm ${style.score}`}>{inc.priority_score}</span>
                   </div>
                 </div>
@@ -234,7 +266,7 @@ export const IncidentFeed: React.FC<IncidentFeedProps> = ({
                   <div className="flex flex-wrap items-center gap-1 mt-0.5">
                     <span className="text-[10px] font-mono text-emerald-400 font-semibold uppercase tracking-wider mr-0.5 flex items-center gap-1">
                       <ShieldCheck className="w-3 h-3" />
-                      <span>Reported:</span>
+                      <span>{t.reported}</span>
                     </span>
                     {inc.department_reports.slice(0, 2).map((rep) => (
                       <span
@@ -246,7 +278,7 @@ export const IncidentFeed: React.FC<IncidentFeedProps> = ({
                     ))}
                     {inc.department_reports.length > 2 && (
                       <span className="text-[10px] font-mono text-emerald-400">
-                        +{inc.department_reports.length - 2} depts
+                        +{inc.department_reports.length - 2} {t.departments}
                       </span>
                     )}
                   </div>
@@ -265,7 +297,7 @@ export const IncidentFeed: React.FC<IncidentFeedProps> = ({
                     ))}
                     {inc.resources_required.length > 3 && (
                       <span className="text-[10px] font-mono text-slate-500">
-                        +{inc.resources_required.length - 3} more
+                        +{inc.resources_required.length - 3} {t.more}
                       </span>
                     )}
                   </div>
@@ -275,11 +307,11 @@ export const IncidentFeed: React.FC<IncidentFeedProps> = ({
                 <div className="space-y-1 pt-0.5">
                   <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
                     <span>
-                      Progress: <strong className="text-sky-300">{inc.status}</strong> ({stageIdx + 1}/{STAGE_ORDER.length})
+                      {t.progress} <strong className="text-sky-300">{inc.status}</strong> ({stageIdx + 1}/{STAGE_ORDER.length})
                     </span>
                     {totalDeptsCount > 0 && (
                       <span className="text-emerald-400">
-                        {ackedDeptsCount}/{totalDeptsCount} depts ack
+                        {ackedDeptsCount}/{totalDeptsCount} {t.acknowledged}
                       </span>
                     )}
                   </div>
@@ -294,8 +326,8 @@ export const IncidentFeed: React.FC<IncidentFeedProps> = ({
                 {/* Bottom Source & Status bar */}
                 <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 pt-1">
                   <div className="flex items-center gap-1">
-                    <span>Source: <strong className="text-slate-300">{inc.source}</strong></span>
-                    <span className="text-emerald-400">• {inc.source_credibility}</span>
+                    <span>{t.source} <strong className="text-slate-300">{inc.source}</strong></span>
+                    <span className="text-emerald-400">â€¢ {inc.source_credibility}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     {inc.status === "New" && onAcknowledgeIncident && (
@@ -306,9 +338,7 @@ export const IncidentFeed: React.FC<IncidentFeedProps> = ({
                           onAcknowledgeIncident(inc);
                         }}
                         className="px-2 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-bold uppercase transition-colors"
-                      >
-                        Acknowledge
-                      </button>
+                      >{t.acknowledge}</button>
                     )}
                     <span className="px-1.5 py-0.2 rounded bg-slate-900 border border-slate-800 text-[10px] text-slate-300 uppercase font-semibold">
                       {inc.status}
@@ -324,3 +354,4 @@ export const IncidentFeed: React.FC<IncidentFeedProps> = ({
     </div>
   );
 };
+

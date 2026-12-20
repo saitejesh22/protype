@@ -16,6 +16,7 @@ import {
   Activity
 } from "lucide-react";
 import { Incident } from "../types";
+import { useLanguage } from "../utils/LanguageContext";
 
 interface IncidentDetailModalProps {
   incident: Incident | null;
@@ -53,12 +54,112 @@ const DEPARTMENT_OPTIONS = [
 
 const PROGRESS_STAGES = ["New", "Acknowledged", "Dispatched", "In Progress", "Resolved"] as const;
 
+
+const translations = {
+  en: {
+    sos: "SOS CONFIRMED", priority: "PRIORITY BREAKDOWN: WHY PRIORITY",
+    score: "SCORE:", standard: "Standard operational severity assessment.",
+    location: "Geographic Location", confidence: "Confidence:",
+    coordinates: "Coordinates pending verification.",
+    source: "Transmission Source", callsign: "CALLSIGN",
+    credibility: "Credibility:", sourceConfidence: "Source Confidence:",
+    radioVerification: "Radio Verification",
+    affected: "People Affected", injured: "Injured", missing: "Missing",
+    fatalities: "Fatalities", response: "Response Progress", stage: "Stage",
+    of: "of", complete: "Complete", timeline: "How Response Is Progressing",
+    departments: "Reported to Related Departments",
+    selectDepartment: "Select department to notify", reportDept: "Report Dept",
+    reported: "Reported", acknowledge: "Acknowledge", dispatched: "Dispatched",
+    noDepartments: "No departments notified yet.",
+    resources: "Coordinated Response Units",
+    noResources: "No external agencies requested.",
+    transcript: "Verbatim Spoken Radio Transcript",
+    audioVerified: "Audio Verified", summary: "Incident Summary:",
+    multilingual: "Multilingual Operator View",
+    threeLanguages: "Full radio message in three languages.",
+    english: "ENGLISH", telugu: "TELUGU", hindi: "HINDI",
+    englishUnavailable: "English translation unavailable.",
+    teluguUnavailable: "Telugu translation unavailable.",
+    hindiUnavailable: "Hindi translation unavailable.",
+    verify: "AI-generated translations. Verify critical emergency instructions against the original audio and transcript.",
+    workflow: "Operational Status Workflow",
+    workflowDescription: "Monitor dispatch, prioritization and incident resolution.",
+    saving: "Saving...", update: "Update Status"
+  },
+  te: {
+    sos: "SOS నిర్ధారించబడింది", priority: "ప్రాధాన్యత విశ్లేషణ: ప్రాధాన్యత ఎందుకు",
+    score: "స్కోర్:", standard: "సాధారణ కార్యాచరణ తీవ్రత ఆధారిత అంచనా.",
+    location: "భౌగోళిక స్థానం", confidence: "నమ్మక స్థాయి:",
+    coordinates: "స్థాన నిర్ధారణ కోసం కోఆర్డినేట్లు పెండింగ్‌లో ఉన్నాయి",
+    source: "సందేశ మూలం", callsign: "కాల్‌సైన్",
+    credibility: "విశ్వసనీయత:", sourceConfidence: "మూల విశ్వసనీయత:",
+    radioVerification: "రేడియో ధృవీకరణ",
+    affected: "ప్రభావితమైన వ్యక్తులు", injured: "గాయపడినవారు",
+    missing: "కనిపించనివారు", fatalities: "మరణాలు",
+    response: "సహాయక చర్యల పురోగతి", stage: "దశ", of: "లో",
+    complete: "పూర్తి", timeline: "సహాయక చర్యల పురోగతి వివరాలు",
+    departments: "సంబంధిత శాఖలకు నివేదించబడింది",
+    selectDepartment: "తెలియజేయాల్సిన శాఖను ఎంచుకోండి",
+    reportDept: "శాఖకు నివేదించండి", reported: "నివేదించబడింది",
+    acknowledge: "అంగీకరించండి", dispatched: "పంపబడింది",
+    noDepartments: "ఇంకా ఏ శాఖకూ సమాచారం పంపలేదు.",
+    resources: "సమన్వయ స్పందన విభాగాలు",
+    noResources: "బాహ్య సంస్థల సహాయం కోరలేదు.",
+    transcript: "రేడియోలో మాట్లాడిన అసలు సందేశం",
+    audioVerified: "ఆడియో ధృవీకరించబడింది", summary: "సంఘటన సారాంశం:",
+    multilingual: "బహుభాషా ఆపరేటర్ వీక్షణ",
+    threeLanguages: "మూడు భాషల్లో పూర్తి రేడియో సందేశం",
+    english: "ఆంగ్లం", telugu: "తెలుగు", hindi: "హిందీ",
+    englishUnavailable: "ఆంగ్ల అనువాదం అందుబాటులో లేదు.",
+    teluguUnavailable: "తెలుగు అనువాదం అందుబాటులో లేదు.",
+    hindiUnavailable: "హిందీ అనువాదం అందుబాటులో లేదు.",
+    verify: "AI రూపొందించిన అనువాదాలు. అత్యవసర సూచనలను అసలు ఆడియోతో సరిపోల్చి నిర్ధారించండి.",
+    workflow: "కార్యాచరణ స్థితి నియంత్రణ",
+    workflowDescription: "పంపిణీ, ప్రాధాన్యత క్రమం మరియు సంఘటన పరిష్కార పర్యవేక్షణ",
+    saving: "సేవ్ అవుతోంది...", update: "స్థితిని నవీకరించండి"
+  },
+  hi: {
+    sos: "SOS की पुष्टि हुई", priority: "प्राथमिकता विश्लेषण: प्राथमिकता क्यों",
+    score: "स्कोर:", standard: "सामान्य परिचालन गंभीरता आधारित मूल्यांकन।",
+    location: "भौगोलिक स्थान", confidence: "विश्वसनीयता:",
+    coordinates: "स्थान की पुष्टि के लिए निर्देशांक लंबित हैं",
+    source: "संदेश का स्रोत", callsign: "कॉलसाइन",
+    credibility: "विश्वसनीयता:", sourceConfidence: "स्रोत की विश्वसनीयता:",
+    radioVerification: "रेडियो सत्यापन",
+    affected: "प्रभावित लोग", injured: "घायल", missing: "लापता",
+    fatalities: "मृत्यु", response: "प्रतिक्रिया की प्रगति",
+    stage: "चरण", of: "में से", complete: "पूर्ण",
+    timeline: "प्रतिक्रिया की प्रगति का विवरण",
+    departments: "संबंधित विभागों को सूचित किया गया",
+    selectDepartment: "सूचित करने के लिए विभाग चुनें",
+    reportDept: "विभाग को रिपोर्ट करें", reported: "रिपोर्ट किया गया",
+    acknowledge: "स्वीकार करें", dispatched: "भेज दिया गया",
+    noDepartments: "अभी तक किसी विभाग को सूचित नहीं किया गया।",
+    resources: "समन्वित प्रतिक्रिया इकाइयाँ",
+    noResources: "किसी बाहरी एजेंसी से सहायता नहीं माँगी गई।",
+    transcript: "रेडियो पर बोला गया मूल संदेश",
+    audioVerified: "ऑडियो सत्यापित", summary: "घटना का सारांश:",
+    multilingual: "बहुभाषी ऑपरेटर दृश्य",
+    threeLanguages: "तीन भाषाओं में पूरा रेडियो संदेश",
+    english: "अंग्रेज़ी", telugu: "तेलुगु", hindi: "हिंदी",
+    englishUnavailable: "अंग्रेज़ी अनुवाद उपलब्ध नहीं है।",
+    teluguUnavailable: "तेलुगु अनुवाद उपलब्ध नहीं है।",
+    hindiUnavailable: "हिंदी अनुवाद उपलब्ध नहीं है।",
+    verify: "AI द्वारा बनाए गए अनुवाद। महत्वपूर्ण आपातकालीन निर्देशों को मूल ऑडियो और संदेश से सत्यापित करें।",
+    workflow: "परिचालन स्थिति कार्यप्रवाह",
+    workflowDescription: "भेजने, प्राथमिकता निर्धारण और घटना समाधान की निगरानी",
+    saving: "सहेजा जा रहा है...", update: "स्थिति अपडेट करें"
+  }
+};
+
 export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
   incident,
   onClose,
   onUpdateStatus,
   onDepartmentAction
 }) => {
+  const { language } = useLanguage();
+  const t = translations[language];
   const [selectedStatus, setSelectedStatus] = useState(incident?.status || "New");
   const [isSaving, setIsSaving] = useState(false);
   const [newDepartment, setNewDepartment] = useState(DEPARTMENT_OPTIONS[0]);
@@ -151,7 +252,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                 </span>
                 {incident.sos_detected && (
                   <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-950 text-rose-400 border border-rose-800">
-                    SOS CONFIRMED
+                    {t.sos}
                   </span>
                 )}
               </div>
@@ -177,10 +278,10 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
             <div className="flex items-center justify-between pb-2 border-b border-amber-500/20">
               <span className="text-xs font-bold text-amber-400 flex items-center gap-2 tracking-wider uppercase">
                 <Sparkles className="w-4 h-4 text-amber-400" />
-                <span>PRIORITY BREAKDOWN: WHY PRIORITY {incident.priority_score}?</span>
+                <span>{t.priority} {incident.priority_score}?</span>
               </span>
               <div className="text-sm font-black text-rose-400">
-                SCORE: {incident.priority_score} / 100 ({incident.priority_level.toUpperCase()})
+                {t.score} {incident.priority_score} / 100 ({incident.priority_level.toUpperCase()})
               </div>
             </div>
 
@@ -207,11 +308,11 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
               <div>
                 <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Geographic Location</span>
+                  <span>{t.location}</span>
                 </span>
                 <div className="text-base font-bold text-slate-100 mt-1">{incident.location}</div>
                 <div className="text-xs text-slate-400 mt-1">
-                  Confidence:{" "}
+                  {t.confidence}{" "}
                   <strong
                     className={
                       incident.location_confidence === "High"
@@ -232,7 +333,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                     <strong className="text-slate-200">{incident.longitude.toFixed(4)}</strong>
                   </span>
                 ) : (
-                  <span className="text-amber-400">Coordinates pending dynamic field triangulation</span>
+                  <span className="text-amber-400">{t.coordinates}</span>
                 )}
               </div>
             </div>
@@ -242,22 +343,22 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
               <div>
                 <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold flex items-center gap-1.5">
                   <Radio className="w-3.5 h-3.5 text-indigo-400" />
-                  <span>Transmission Source</span>
+                  <span>{t.source}</span>
                 </span>
                 <div className="text-base font-bold text-slate-100 mt-1 flex items-center gap-2">
                   <span>{incident.source}</span>
                   <span className="px-2 py-0.5 rounded text-[10px] bg-indigo-950 border border-indigo-700 text-indigo-300">
-                    CALLSIGN
+                    {t.callsign}
                   </span>
                 </div>
                 <div className="text-xs text-slate-400 mt-1 flex items-center gap-1">
-                  <span>Credibility:</span>
+                  <span>{t.credibility}</span>
                   <strong className="text-emerald-400">{incident.source_credibility}</strong>
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                 </div>
               </div>
               <div className="text-xs text-slate-400 mt-3 pt-2 border-t border-slate-800/80 truncate">
-                Source Confidence: {(incident.source_confidence * 100).toFixed(0)}% • Radio Verification
+                {t.sourceConfidence} {(incident.source_confidence * 100).toFixed(0)}% • {t.radioVerification}
               </div>
             </div>
           </div>
@@ -265,19 +366,19 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
           {/* Casualties & Impact Breakdown */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-center">
-              <span className="text-[10px] text-slate-500 uppercase">People Affected</span>
+              <span className="text-[10px] text-slate-500 uppercase">{t.affected}</span>
               <div className="text-xl font-bold text-amber-300 mt-1">{incident.people_affected}</div>
             </div>
             <div className="p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-center">
-              <span className="text-[10px] text-slate-500 uppercase">Injured</span>
+              <span className="text-[10px] text-slate-500 uppercase">{t.injured}</span>
               <div className="text-xl font-bold text-rose-400 mt-1">{incident.people_injured}</div>
             </div>
             <div className="p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-center">
-              <span className="text-[10px] text-slate-500 uppercase">Missing</span>
+              <span className="text-[10px] text-slate-500 uppercase">{t.missing}</span>
               <div className="text-xl font-bold text-yellow-300 mt-1">{incident.people_missing}</div>
             </div>
             <div className="p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-center">
-              <span className="text-[10px] text-slate-500 uppercase">Fatalities</span>
+              <span className="text-[10px] text-slate-500 uppercase">{t.fatalities}</span>
               <div className="text-xl font-bold text-slate-300 mt-1">{incident.deaths}</div>
             </div>
           </div>
@@ -291,9 +392,9 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-800">
               <span className="text-xs font-bold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Activity className="w-4 h-4 text-sky-400" />
-                <span>Response Progress • Stage {currentStageIndex + 1} of {PROGRESS_STAGES.length} ({incident.status})</span>
+                <span>{t.response} • {t.stage} {currentStageIndex + 1} {t.of} {PROGRESS_STAGES.length} ({incident.status})</span>
               </span>
-              <span className="text-xs font-bold text-emerald-400">{progressPercent}% Complete</span>
+              <span className="text-xs font-bold text-emerald-400">{progressPercent}% {t.complete}</span>
             </div>
 
             {ackFeedback && (
@@ -343,7 +444,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
               <div className="pt-2 border-t border-slate-800/80 space-y-2">
                 <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-amber-400" />
-                  <span>How Response Is Progressing</span>
+                  <span>{t.timeline}</span>
                 </div>
                 <div className="space-y-1.5 max-h-44 overflow-y-auto pr-1">
                   {incident.progress_timeline.map((step, i) => (
@@ -383,13 +484,13 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-emerald-500/20">
               <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Building2 className="w-4 h-4 text-emerald-400" />
-                <span>Reported to Related Departments ({incident.department_reports?.length || 0})</span>
+                <span>{t.departments} ({incident.department_reports?.length || 0})</span>
               </span>
 
               {onDepartmentAction && (
                 <div className="flex items-center gap-1.5">
                   <select
-                    aria-label="Select department to notify"
+                    aria-label={t.selectDepartment}
                     value={newDepartment}
                     onChange={(e) => setNewDepartment(e.target.value)}
                     className="px-2 py-1 rounded bg-slate-950 border border-slate-700 text-[11px] text-slate-200 focus:outline-none focus:border-emerald-500"
@@ -407,7 +508,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                     className="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-[11px] font-bold flex items-center gap-1 transition-colors shrink-0"
                   >
                     <Send className="w-3 h-3" />
-                    <span>Report Dept</span>
+                    <span>{t.reportDept}</span>
                   </button>
                 </div>
               )}
@@ -438,7 +539,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                               {rep.status}
                             </span>
                             <span className="text-[10px] text-slate-500">
-                              Reported {new Date(rep.reported_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+                              {t.reported} {new Date(rep.reported_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
                             </span>
                           </div>
                           <p className="text-[11px] text-slate-400 truncate">{rep.summary}</p>
@@ -451,17 +552,13 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                               disabled={deptSaving || rep.status === "Acknowledged" || rep.status === "Dispatched"}
                               onClick={() => handleUpdateDeptStatus(rep.department, "Acknowledged")}
                               className="px-2.5 py-1 rounded bg-sky-950/70 hover:bg-sky-800/80 disabled:opacity-40 text-[10px] font-bold text-sky-300 border border-sky-700/70 transition-colors"
-                            >
-                              Acknowledge
-                            </button>
+                            >{t.acknowledge}</button>
                             <button
                               type="button"
                               disabled={deptSaving || rep.status === "Dispatched"}
                               onClick={() => handleUpdateDeptStatus(rep.department, "Dispatched")}
                               className="px-2.5 py-1 rounded bg-emerald-950/70 hover:bg-emerald-800/80 disabled:opacity-40 text-[10px] font-bold text-emerald-300 border border-emerald-700/70 transition-colors"
-                            >
-                              Dispatched
-                            </button>
+                            >{t.dispatched}</button>
                           </div>
                         )}
                       </div>
@@ -470,18 +567,18 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                       <div className="grid grid-cols-3 gap-1.5 pt-1 border-t border-slate-800/60 text-[10px]">
                         <div className="flex items-center gap-1 text-emerald-400">
                           <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                          <span>1. Reported</span>
+                          <span>1. {t.reported}</span>
                         </div>
                         <div className={`flex items-center gap-1 ${deptStage >= 2 ? "text-sky-300 font-semibold" : "text-slate-500"}`}>
                           <span className={`w-2 h-2 rounded-full ${deptStage >= 2 ? "bg-sky-400" : "bg-slate-700"}`} />
                           <span>
-                            2. Acknowledged{rep.acknowledged_at ? ` (${new Date(rep.acknowledged_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })})` : ""}
+                            {`2. ${t.acknowledge}`}{rep.acknowledged_at ? ` (${new Date(rep.acknowledged_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })})` : ""}
                           </span>
                         </div>
                         <div className={`flex items-center gap-1 ${deptStage >= 3 ? "text-emerald-300 font-semibold" : "text-slate-500"}`}>
                           <span className={`w-2 h-2 rounded-full ${deptStage >= 3 ? "bg-emerald-400" : "bg-slate-700"}`} />
                           <span>
-                            3. Dispatched{rep.dispatched_at ? ` (${new Date(rep.dispatched_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })})` : ""}
+                            {`3. ${t.dispatched}`}{rep.dispatched_at ? ` (${new Date(rep.dispatched_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })})` : ""}
                           </span>
                         </div>
                       </div>
@@ -490,7 +587,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                 })}
               </div>
             ) : (
-              <div className="text-xs text-slate-400">No departments notified yet.</div>
+              <div className="text-xs text-slate-400">{t.noDepartments}</div>
             )}
           </div>
 
@@ -498,7 +595,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
           <div>
             <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1.5 mb-2">
               <Ambulance className="w-3.5 h-3.5 text-sky-400" />
-              <span>Coordinated Response Units</span>
+              <span>{t.resources}</span>
             </span>
             <div className="flex flex-wrap gap-2">
               {incident.resources_required && incident.resources_required.length > 0 ? (
@@ -512,7 +609,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                   </span>
                 ))
               ) : (
-                <span className="text-xs text-slate-500">No external agencies requested.</span>
+                <span className="text-xs text-slate-500">{t.noResources}</span>
               )}
             </div>
           </div>
@@ -522,11 +619,11 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
             <div className="flex items-center justify-between gap-2 mb-2">
               <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
                 <FileText className="w-3.5 h-3.5 text-amber-400" />
-                <span>Verbatim Spoken Radio Transcript</span>
+                <span>{t.transcript}</span>
               </span>
               {incident.transcript_verified && (
                 <span className="px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-700/60 text-[10px] font-bold text-emerald-300 uppercase">
-                  Audio Verified
+                  {t.audioVerified}
                 </span>
               )}
             </div>
@@ -535,19 +632,62 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
             </p>
             {incident.description && (
               <p className="text-xs text-slate-400 mt-2 font-mono">
-                <strong>Incident Summary:</strong> {incident.description}
+                <strong>{t.summary}</strong> {incident.description}
               </p>
             )}
           </div>
 
+          {/* MULTILINGUAL OPERATOR VIEW */}
+          <div className="rounded-xl border border-sky-800/60 bg-slate-950 p-4 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-bold text-sky-300 uppercase tracking-wider">
+                  {t.multilingual}
+                </h3>
+                <p className="text-[11px] text-slate-400 mt-1">
+                  Complete radio message in three languages
+                </p>
+              </div>
+              <span className="text-[10px] font-bold text-sky-300 border border-sky-700/60 rounded px-2 py-1">
+                EN | TE | HI
+              </span>
+            </div>
+
+            <div className="space-y-3">
+              <div className="rounded-lg border border-slate-800 bg-slate-900 p-3">
+                <p className="text-xs font-bold text-sky-300 mb-2">{t.english}</p>
+                <p className="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap">
+                  {incident.translations?.english || t.englishUnavailable}
+                </p>
+              </div>
+
+              <div className="rounded-lg border border-slate-800 bg-slate-900 p-3">
+                <p className="text-xs font-bold text-emerald-300 mb-2">తెలుగు (TELUGU)</p>
+                <p className="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap">
+                  {incident.translations?.telugu || t.teluguUnavailable}
+                </p>
+              </div>
+
+              <div className="rounded-lg border border-slate-800 bg-slate-900 p-3">
+                <p className="text-xs font-bold text-amber-300 mb-2">हिन्दी (HINDI)</p>
+                <p className="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap">
+                  {incident.translations?.hindi || t.hindiUnavailable}
+                </p>
+              </div>
+            </div>
+
+            <p className="text-[10px] text-amber-300/90 leading-relaxed">
+              {t.verify}
+            </p>
+          </div>
           {/* Operational Status Workflow Control */}
           <div className="p-4 rounded-xl border border-slate-800 bg-slate-950/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
-                Operational Status Workflow
+                {t.workflow}
               </span>
               <p className="text-[11px] text-slate-500 mt-0.5">
-                Dispatch, triage, and incident resolution tracking
+                {t.workflowDescription}
               </p>
             </div>
 
@@ -571,7 +711,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                 disabled={isSaving || selectedStatus === incident.status}
                 className="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-slate-950 text-xs font-bold font-mono transition-all"
               >
-                {isSaving ? "Saving..." : "Update Status"}
+                {isSaving ? t.saving : t.update}
               </button>
             </div>
           </div>

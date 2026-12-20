@@ -1,3 +1,4 @@
+import { Login } from "./components/Login";
 import React, { useEffect, useState, useRef, useMemo, useCallback } from "react";
 import { TopStatusBar } from "./components/TopStatusBar";
 import { KpiMetrics } from "./components/KpiMetrics";
@@ -31,6 +32,9 @@ import { LiveRadioAudioEngine, AudioMetrics } from "./services/audioDetector";
 import { AlertOctagon, Flame, X, BellRing } from "lucide-react";
 
 export default function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(() => localStorage.getItem("radar_authenticated") === "true");
+  const [loginPassword, setLoginPassword] = useState("");
+
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [stats, setStats] = useState<Stats | null>(null);
   const [systemStatus, setSystemStatus] = useState<SystemStatus | null>(null);
@@ -324,6 +328,9 @@ export default function App() {
     }
   };
 
+  if (!isAuthenticated) {
+    return <Login onLogin={() => { localStorage.setItem("radar_authenticated", "true"); setIsAuthenticated(true); }} />;
+  }
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-amber-500 selection:text-slate-950">
       {/* Live Emergency Banner */}
@@ -356,6 +363,18 @@ export default function App() {
         onTabChange={setActiveTab}
       />
 
+      <div className="flex justify-end px-4 pt-3">
+        <button
+          onClick={() => {
+            localStorage.removeItem("radar_authenticated");
+            setIsAuthenticated(false);
+            setLoginPassword("");
+          }}
+          className="rounded-lg border border-slate-700 px-3 py-2 text-xs text-slate-300 hover:border-amber-400 hover:text-amber-400"
+        >
+          LOGOUT
+        </button>
+      </div>
       {/* Main Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 flex flex-col gap-6">
         {/* KPI Metrics */}

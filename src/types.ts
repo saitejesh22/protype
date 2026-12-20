@@ -41,6 +41,11 @@ export interface Incident {
   sos_detected: boolean;
   transcript: string;
   transcript_verified?: boolean;
+  translations?: {
+    english: string;
+    telugu: string;
+    hindi: string;
+  };
   status: "New" | "Acknowledged" | "Dispatched" | "In Progress" | "Resolved" | "False / Unverified" | string;
   created_at: string;
   updated_at: string;

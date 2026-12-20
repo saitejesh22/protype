@@ -95,9 +95,10 @@ export async function updateIncidentDepartments(
 
 export class RadioWebSocketClient {
   private ws: WebSocket | null = null;
-  private reconnectTimer: any = null;
+  private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private listeners: ((data: any) => void)[] = [];
   private url: string;
+  private shouldReconnect = true;
 
   constructor() {
     const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
@@ -105,19 +106,32 @@ export class RadioWebSocketClient {
   }
 
   connect() {
-    if (this.ws && (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)) {
+    this.shouldReconnect = true;
+
+    if (
+      this.ws &&
+      (this.ws.readyState === WebSocket.OPEN ||
+        this.ws.readyState === WebSocket.CONNECTING)
+    ) {
       return;
     }
 
     try {
-      this.ws = new WebSocket(this.url);
+      const socket = new WebSocket(this.url);
+      this.ws = socket;
 
-      this.ws.onopen = () => {
-        // Send initial ping
+      socket.onopen = () => {
+        if (this.ws !== socket || !this.shouldReconnect) {
+          socket.close();
+          return;
+        }
+
         this.send({ type: "PING" });
       };
 
-      this.ws.onmessage = (event) => {
+      socket.onmessage = (event) => {
+        if (this.ws !== socket) return;
+
         try {
           const data = JSON.parse(event.data);
           this.listeners.forEach((fn) => fn(data));
@@ -126,12 +140,22 @@ export class RadioWebSocketClient {
         }
       };
 
-      this.ws.onclose = () => {
-        this.scheduleReconnect();
+      socket.onclose = () => {
+        if (this.ws === socket) {
+          this.ws = null;
+        }
+
+        if (this.shouldReconnect) {
+          this.scheduleReconnect();
+        }
       };
 
-      this.ws.onerror = () => {
-        this.ws?.close();
+      socket.onerror = () => {
+        // The close event handles reconnection.
+        // Avoid closing a newer socket accidentally.
+        if (this.ws === socket && socket.readyState === WebSocket.OPEN) {
+          socket.close();
+        }
       };
     } catch (err) {
       console.error("WS Connection error:", err);
@@ -141,6 +165,7 @@ export class RadioWebSocketClient {
 
   subscribe(listener: (data: any) => void) {
     this.listeners.push(listener);
+
     return () => {
       this.listeners = this.listeners.filter((l) => l !== listener);
     };
@@ -153,19 +178,34 @@ export class RadioWebSocketClient {
   }
 
   private scheduleReconnect() {
-    if (!this.reconnectTimer) {
-      this.reconnectTimer = setTimeout(() => {
-        this.reconnectTimer = null;
+    if (!this.shouldReconnect || this.reconnectTimer) return;
+
+    this.reconnectTimer = setTimeout(() => {
+      this.reconnectTimer = null;
+
+      if (this.shouldReconnect) {
         this.connect();
-      }, 3000);
-    }
+      }
+    }, 3000);
   }
 
   disconnect() {
-    if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
-    if (this.ws) {
-      this.ws.close();
-      this.ws = null;
+    this.shouldReconnect = false;
+
+    if (this.reconnectTimer) {
+      clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = null;
+    }
+
+    const socket = this.ws;
+    this.ws = null;
+
+    if (
+      socket &&
+      socket.readyState !== WebSocket.CLOSED &&
+      socket.readyState !== WebSocket.CLOSING
+    ) {
+      socket.close();
     }
   }
 }

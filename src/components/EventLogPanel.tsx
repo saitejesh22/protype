@@ -1,17 +1,47 @@
-import React from "react";
+﻿import React from "react";
 import { EventLogItem } from "../types";
-import { ScrollText, Terminal, Clock, Radio, CheckCircle, Database } from "lucide-react";
+import { Terminal, Clock } from "lucide-react";
+import { useLanguage } from "../utils/LanguageContext";
 
 interface EventLogPanelProps {
   logs: EventLogItem[];
   onClearLogs?: () => void;
 }
 
-export const EventLogPanel: React.FC<EventLogPanelProps> = ({ logs, onClearLogs }) => {
+export const EventLogPanel: React.FC<EventLogPanelProps> = ({ logs }) => {
+  const { language } = useLanguage();
+
+  const translations = {
+    en: {
+      title: "System Audit Trail & Telemetry",
+      subtitle: "Deterministic log of end-to-end intelligence execution stages.",
+      total: "Total Logs:",
+      empty: "No events logged yet."
+    },
+    te: {
+      title: "సిస్టమ్ ఆడిట్ ట్రయల్ మరియు టెలిమెట్రీ",
+      subtitle: "సిస్టమ్ అమలు దశల పూర్తి వివరాల లాగ్.",
+      total: "మొత్తం లాగ్‌లు:",
+      empty: "ఇంకా ఎలాంటి సంఘటనలు నమోదు కాలేదు."
+    },
+    hi: {
+      title: "सिस्टम ऑडिट ट्रेल और टेलीमेट्री",
+      subtitle: "सिस्टम के सभी निष्पादन चरणों का विस्तृत लॉग।",
+      total: "कुल लॉग:",
+      empty: "अभी तक कोई घटना दर्ज नहीं हुई है।"
+    }
+  };
+
+  const t = translations[language];
+
   const formatTime = (iso: string) => {
     try {
       const d = new Date(iso);
-      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      return d.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
     } catch {
       return iso;
     }
@@ -44,23 +74,24 @@ export const EventLogPanel: React.FC<EventLogPanelProps> = ({ logs, onClearLogs 
           </div>
           <div>
             <h3 className="text-sm font-bold text-slate-100 uppercase tracking-wider">
-              System Audit Trail & Telemetry
+              {t.title}
             </h3>
             <p className="text-xs text-slate-400">
-              Deterministic log of end-to-end intelligence execution stages.
+              {t.subtitle}
             </p>
           </div>
         </div>
 
         <div className="text-xs text-slate-500">
-          Total Logs: <strong className="text-slate-300">{logs.length}</strong>
+          {t.total} <strong className="text-slate-300">{logs.length}</strong>
         </div>
       </div>
 
-      {/* Log Feed */}
       <div className="space-y-2 max-h-[600px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-slate-800">
         {logs.length === 0 ? (
-          <div className="py-12 text-center text-xs text-slate-500">No events logged yet.</div>
+          <div className="py-12 text-center text-xs text-slate-500">
+            {t.empty}
+          </div>
         ) : (
           logs.map((log) => (
             <div
@@ -69,9 +100,7 @@ export const EventLogPanel: React.FC<EventLogPanelProps> = ({ logs, onClearLogs 
             >
               <div className="flex items-center gap-2.5">
                 <span
-                  className={`px-2 py-0.5 rounded text-[10px] font-bold border shrink-0 ${getStageColor(
-                    log.stage
-                  )}`}
+                  className={`px-2 py-0.5 rounded text-[10px] font-bold border shrink-0 ${getStageColor(log.stage)}`}
                 >
                   {log.stage}
                 </span>

@@ -89,6 +89,11 @@ export interface IncidentData {
   sos_detected: boolean;
   transcript: string;
   transcript_verified?: boolean;
+  translations?: {
+    english: string;
+    telugu: string;
+    hindi: string;
+  };
   status: string;
   created_at: string;
   updated_at: string;
@@ -855,13 +860,21 @@ async function resolveLocationUniversal(
     new Set(
       candidateQueries
         .map((q) => String(q || "").replace(/\s+/g, " ").trim())
-        .filter((q) => q.length >= 3 && !/^unspecified/i.test(q))
+        .filter((q) =>
+          q.length >= 3 &&
+          !/^unspecified/i.test(q) &&
+          !invalidRadioLocation.test(q)
+        )
     )
   ).slice(0, 4);
 
+  const invalidRadioLocation = /\b(all units|stand by|standing by|over|out|roger|copy|radio check|communication check|testing|test transmission)\b/i;
+  const aiDisplayCandidate = aiLocation?.location_display?.trim() || "";
   const preferredDisplay =
-    aiLocation?.location_display && !/^unspecified/i.test(aiLocation.location_display)
-      ? aiLocation.location_display.trim()
+    aiDisplayCandidate &&
+    !/^unspecified/i.test(aiDisplayCandidate) &&
+    !invalidRadioLocation.test(aiDisplayCandidate)
+      ? aiDisplayCandidate
       : ruleBased.display;
 
   // 3. Progressive resolution: check exact dictionary / cache / parallel Nominatim+Photon
@@ -944,6 +957,83 @@ async function resolveLocationUniversal(
   };
 }
 
+// ----------------- MULTILINGUAL TRANSLATION ENGINE -----------------
+
+interface IncidentTranslations {
+  english: string;
+  telugu: string;
+  hindi: string;
+}
+
+async function translateIncidentTranscript(
+  originalTranscript: string
+): Promise<IncidentTranslations | undefined> {
+  if (!aiClient || !originalTranscript.trim()) {
+    console.warn("Translations unavailable: Gemini AI is not configured.");
+    return undefined;
+  }
+
+  try {
+    const response = await aiClient.models.generateContent({
+      model: "gemini-3.5-flash-lite",
+      contents: [
+        {
+          role: "user",
+          parts: [
+            {
+              text: [
+                "You are a professional emergency-radio translator.",
+                "Translate the COMPLETE radio transmission into English, Telugu and Hindi.",
+                "Do not summarize, shorten or omit any spoken information.",
+                "Preserve call signs, names, locations, numbers, casualty counts and instructions exactly.",
+                "Do not invent missing information.",
+                "If the original is already in one target language, faithfully preserve that language in its corresponding translation.",
+                "Return only JSON with english, telugu and hindi string properties.",
+                "",
+                "Original radio transmission:",
+                originalTranscript
+              ].join("\n")
+            }
+          ]
+        }
+      ],
+      config: {
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: Type.OBJECT,
+          properties: {
+            english: { type: Type.STRING },
+            telugu: { type: Type.STRING },
+            hindi: { type: Type.STRING }
+          }
+        }
+      }
+    });
+
+    if (!response.text) {
+      console.warn("Translation returned an empty response.");
+      return undefined;
+    }
+
+    const parsed = JSON.parse(response.text);
+
+    const translations: IncidentTranslations = {
+      english: String(parsed.english || "").trim(),
+      telugu: String(parsed.telugu || "").trim(),
+      hindi: String(parsed.hindi || "").trim()
+    };
+
+    if (!translations.english || !translations.telugu || !translations.hindi) {
+      console.warn("Translation response was incomplete.");
+      return undefined;
+    }
+
+    return translations;
+  } catch (error) {
+    console.error("Multilingual translation failed:", error);
+    return undefined;
+  }
+}
 // ----------------- REST ENDPOINTS -----------------
 
 // Health & System
@@ -1334,7 +1424,7 @@ app.delete("/incidents/:id", (req, res) => {
 });
 
 // ----------------- AI ANALYZE RADIO PIPELINE -----------------
-app.post("/api/ai/analyze-radio", async (req, res) => {
+const analyzeRadioHandler = async (req: { body: any }, res: any) => {
   try {
     const { transcript: rawTranscript, source, audioBase64, audioMimeType } = req.body;
     const hasAudio = typeof audioBase64 === "string" && audioBase64.length > 100;
@@ -1348,7 +1438,7 @@ app.post("/api/ai/analyze-radio", async (req, res) => {
     let audioVerifiedTranscript: string | null = null;
     if (hasAudio && audioAiClient) {
       try {
-        const transcribeTimeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), 3500));
+        const transcribeTimeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), 20000));
         const hintLine =
           fallbackText && fallbackText !== "[Transcribing radio audio...]"
             ? ` Optional live browser caption hint (verify against the actual audio and fix any misheard words): "${fallbackText}"`
@@ -1511,10 +1601,15 @@ app.post("/api/ai/analyze-radio", async (req, res) => {
     const deaths = regexDeaths > 0 ? Math.max(regexDeaths, aiDeaths) : aiDeaths;
     const peopleAffected = Math.max(regexAffected, aiAffected, peopleInjured + peopleMissing + deaths);
 
-    // Detect SOS
-    const explicitSosPattern = /\b(SOS|MAYDAY|EMERGENCY|HELP|URGENT|MAN DOWN|OFFICER DOWN|SEND AMBULANCE|SEND FIRE SERVICE|CODE RED)\b/i;
-    const contextualSosPattern = /\b(trapped|pinned|burning|drowning|bleeding|explosion|collapsed|sinking)\b/i;
-    const isSos = explicitSosPattern.test(transcript) || contextualSosPattern.test(transcript) || Boolean(aiParsed?.sos_detected);
+    // Detect SOS conservatively; routine tests must never become confirmed distress calls.
+    const isTestTransmission = /\b(test(?:ing)?|radio check|communication check|drill|exercise|practice|demo|simulation)\b/i.test(transcript);
+    const explicitSosPattern = /\b(SOS|MAYDAY)\b/i;
+    const contextualSosPattern = /\b(trapped|pinned|drowning|bleeding|man down|officer down|explosion|collapsed|sinking|send ambulance|send fire service|request rescue immediately)\b/i;
+    const isSos = !isTestTransmission && (
+      explicitSosPattern.test(transcript) ||
+      contextualSosPattern.test(transcript) ||
+      Boolean(aiParsed?.sos_detected)
+    );
 
     // Classification & Resources Detection
     let incidentType = "General Field Update";
@@ -1558,7 +1653,10 @@ app.post("/api/ai/analyze-radio", async (req, res) => {
     }
 
     // Step 3: Reuse parallel geocoding result if High confidence & already covers AI location; otherwise refine once
-    const aiDisplay = aiParsed?.location_display?.trim();
+    const rawAiDisplay = aiParsed?.location_display?.trim() || "";
+    const aiDisplay = /\b(all units|stand by|standing by|over|out|roger|copy|radio check|communication check|testing|test transmission)\b/i.test(rawAiDisplay)
+      ? ""
+      : rawAiDisplay;
     const fastTokens = fastLocResult.location_name.toLowerCase().split(/[\s,]+/).filter((w) => w.length > 2 && !["near", "road", "from", "into"].includes(w));
     const aiCity = aiParsed?.town_or_city?.toLowerCase() || "";
     const aiLandmark = aiParsed?.landmark?.toLowerCase() || "";
@@ -1685,6 +1783,8 @@ app.post("/api/ai/analyze-radio", async (req, res) => {
       now
     });
 
+    const translations = await translateIncidentTranscript(transcript);
+
     const newInc: IncidentData = {
       id: nextIncidentId++,
       incident_type: incidentType,
@@ -1729,6 +1829,7 @@ app.post("/api/ai/analyze-radio", async (req, res) => {
       sos_detected: isSos,
       transcript,
       transcript_verified: transcriptVerified,
+      translations,
       status: "New",
       created_at: now,
       updated_at: now
@@ -1752,6 +1853,7 @@ app.post("/api/ai/analyze-radio", async (req, res) => {
       ai_analysis: {
         transcript,
         transcript_verified: transcriptVerified,
+      translations,
         incident_type: incidentType,
         location: locResult,
         priority_score: priorityScore,
@@ -1769,7 +1871,9 @@ app.post("/api/ai/analyze-radio", async (req, res) => {
     console.error("AI Analysis error:", err);
     res.status(500).json({ error: "Intelligence analysis failed", details: err.message });
   }
-});
+};
+
+app.post("/api/ai/analyze-radio", analyzeRadioHandler);
 
 // Preset simulation trigger
 app.post("/api/radio/simulate", async (req, res) => {
@@ -1804,10 +1908,8 @@ app.post("/api/radio/simulate", async (req, res) => {
     ? presets[req.body.presetIndex]
     : presets[Math.floor(Math.random() * presets.length)];
 
-  // Proxy to internal analyzer
-  const fakeReq = { body: selected };
-  // @ts-ignore
-  return app._router.handle({ ...req, url: "/api/ai/analyze-radio", method: "POST", body: selected }, res);
+  // Reuse the analysis handler directly without internal Express routing
+  return analyzeRadioHandler({ body: selected }, res);
 });
 
 // ----------------- VITE MIDDLEWARE / STATIC SERVING -----------------

@@ -131,6 +131,7 @@ export class LiveRadioAudioEngine {
   // Speech Recognition state
   private recognition: any = null;
   private recognitionActive = false;
+  private recognitionStarting = false;
   private recognitionLang = "en-IN";
   private speechSupported = false;
   private errorMessage: string | null = null;
@@ -201,6 +202,7 @@ export class LiveRadioAudioEngine {
     rec.lang = this.recognitionLang;
 
     rec.onstart = () => {
+      this.recognitionStarting = false;
       this.recognitionActive = true;
       this.errorMessage = null;
       this.sessionResultOffset = 0;
@@ -237,27 +239,29 @@ export class LiveRadioAudioEngine {
           this.signOffTimer = null;
         }
 
-        // End immediately when operator finishes with radio sign-off ("over", "out", "over and out", etc.)
+        // Wait for trailing audio and final speech-recognition results.
         const hasRadioEnd = /\b(?:over\s+and\s+out|over|out|roger\s+that|roger|copy\s+that|stand\s+by)\s*[.!?]*$/i.test(
           combined
         );
 
         if (hasRadioEnd && combined.length >= 4) {
-          const lastIdx = event.results.length - 1;
-          const isLastFinal = Boolean(lastIdx >= 0 && event.results[lastIdx]?.isFinal);
-
-          if (isLastFinal) {
-            this.finalizeCurrentTransmission();
-            return;
-          }
-
-          // 240ms guard for interim "over" allows trailing words + audio frames to flush cleanly
           this.signOffTimer = setTimeout(() => {
             this.signOffTimer = null;
-            if (this.isListening && this.getLiveTranscript().trim().length >= 4) {
+
+            const latestTranscript = this.getLiveTranscript().trim();
+            const stillHasRadioEnd =
+              /\b(?:over\s+and\s+out|over|out|roger\s+that|roger|copy\s+that|stand\s+by)\s*[.!?]*$/i.test(
+                latestTranscript
+              );
+
+            if (
+              this.isListening &&
+              latestTranscript.length >= 4 &&
+              stillHasRadioEnd
+            ) {
               this.finalizeCurrentTransmission();
             }
-          }, 240);
+          }, 1500);
         }
       }
     };
@@ -278,21 +282,29 @@ export class LiveRadioAudioEngine {
 
     rec.onend = () => {
       this.recognitionActive = false;
+      this.recognitionStarting = false;
+
       if (!this.isListening) return;
 
       if (this.currentSessionText.trim()) {
         this.committedChunks.push(this.currentSessionText.trim());
         this.currentSessionText = "";
       }
+
       this.sessionResultOffset = 0;
       this.consumedPrefixAtSlot = {};
       this.latestResultsList = null;
 
+      // Allow the browser to release the previous session.
       setTimeout(() => {
-        if (this.isListening && !this.recognitionActive) {
+        if (
+          this.isListening &&
+          !this.recognitionActive &&
+          !this.recognitionStarting
+        ) {
           this.startRecognitionSafe();
         }
-      }, 40);
+      }, 300);
     };
 
     return rec;
@@ -375,18 +387,57 @@ export class LiveRadioAudioEngine {
   }
 
   private startRecognitionSafe() {
-    if (!this.isListening || this.recognitionActive) return;
+    if (
+      !this.isListening ||
+      this.recognitionActive ||
+      this.recognitionStarting ||
+      !this.speechSupported
+    ) {
+      return;
+    }
 
     try {
       if (!this.recognition) {
         this.recognition = this.createRecognitionInstance();
       }
-      if (this.recognition) {
-        this.recognition.lang = this.recognitionLang;
-        this.recognition.start();
-      }
-    } catch {
-      this.recognition = this.createRecognitionInstance();
+
+      if (!this.recognition) return;
+
+      const currentRecognition = this.recognition;
+
+      currentRecognition.lang = this.recognitionLang;
+      this.recognitionStarting = true;
+      currentRecognition.start();
+
+      // Recover if the browser never sends an onstart event.
+      setTimeout(() => {
+        if (
+          this.isListening &&
+          this.recognition === currentRecognition &&
+          this.recognitionStarting
+        ) {
+          this.recognitionStarting = false;
+
+          try {
+            currentRecognition.stop();
+          } catch {
+            // Browser may already have stopped the session.
+          }
+        }
+      }, 5000);
+
+    } catch (error) {
+      this.recognitionStarting = false;
+      this.recognitionActive = false;
+
+      // Discard the failed instance and create a fresh one.
+      this.recognition = null;
+
+      setTimeout(() => {
+        if (this.isListening && !this.recognitionActive) {
+          this.startRecognitionSafe();
+        }
+      }, 500);
     }
   }
 
@@ -469,7 +520,12 @@ export class LiveRadioAudioEngine {
 
       if (this.watchdogTimer) clearInterval(this.watchdogTimer);
       this.watchdogTimer = setInterval(() => {
-        if (this.isListening && this.speechSupported && !this.recognitionActive) {
+        if (
+          this.isListening &&
+          this.speechSupported &&
+          !this.recognitionActive &&
+          !this.recognitionStarting
+        ) {
           this.startRecognitionSafe();
         }
       }, 1500);
@@ -525,6 +581,7 @@ export class LiveRadioAudioEngine {
       }
       this.recognition = null;
       this.recognitionActive = false;
+      this.recognitionStarting = false;
     }
     if (this.processorNode) {
       try {
@@ -673,7 +730,7 @@ export class LiveRadioAudioEngine {
 
         // Instant finalize on radio sign-off ("over"/"out"), or 1.8s natural silence so mid-sentence pauses aren't cut off
         const hasSignOff = /\b(?:over\s+and\s+out|over|out|roger\s+that|roger|copy\s+that|stand\s+by)\s*[.!?]*$/i.test(liveText);
-        const silenceTimeout = hasSignOff ? 0.18 : 1.8;
+        const silenceTimeout = hasSignOff ? 1.5 : 1.8;
 
         if (silenceDuration >= silenceTimeout || totalDuration >= 30.0) {
           this.finalizeCurrentTransmission();
