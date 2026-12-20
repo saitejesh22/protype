@@ -2,6 +2,8 @@ import express from "express";
 import http from "http";
 import path from "path";
 import fs from "fs";
+import os from "os";
+import { execFile } from "child_process";
 import { WebSocketServer, WebSocket } from "ws";
 import { GoogleGenAI, Type, ThinkingLevel } from "@google/genai";
 import dotenv from "dotenv";
@@ -1910,6 +1912,41 @@ app.post("/api/radio/simulate", async (req, res) => {
 
   // Reuse the analysis handler directly without internal Express routing
   return analyzeRadioHandler({ body: selected }, res);
+});
+
+// Export clean source code as a downloadable ZIP archive
+app.get("/api/export-source", (_req, res) => {
+  const rootDir = process.cwd();
+  const tmpZip = path.join(os.tmpdir(), `radar-ai-source-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.zip`);
+  const pyScript = [
+    "import os, sys, fnmatch, zipfile",
+    "root, out_path = sys.argv[1], sys.argv[2]",
+    "exclude_dirs = {'node_modules', 'dist', 'build', 'coverage', '.git', '__pycache__'}",
+    "exclude_pats = ['*.pyc', '*.pyo', '*.pyd', '*.zip', '*.backup*', '*.before-*', '*.log', '*-log.txt', '.DS_Store']",
+    "with zipfile.ZipFile(out_path, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:",
+    "    for dirpath, dirnames, filenames in os.walk(root):",
+    "        dirnames[:] = sorted(d for d in dirnames if d not in exclude_dirs)",
+    "        for fname in sorted(filenames):",
+    "            if fname.startswith('.env') and fname != '.env.example':",
+    "                continue",
+    "            if any(fnmatch.fnmatch(fname, p) for p in exclude_pats):",
+    "                continue",
+    "            full_path = os.path.join(dirpath, fname)",
+    "            if os.path.abspath(full_path) == os.path.abspath(out_path):",
+    "                continue",
+    "            rel_path = os.path.relpath(full_path, root)",
+    "            zf.write(full_path, arcname=os.path.join('radar-ai', rel_path))",
+  ].join("\n");
+
+  execFile("python3", ["-c", pyScript, rootDir, tmpZip], { timeout: 15000 }, (err) => {
+    if (err) {
+      fs.promises.unlink(tmpZip).catch(() => {});
+      return res.status(500).json({ error: "Failed to package source archive", details: err.message });
+    }
+    res.download(tmpZip, "radar-ai-source.zip", () => {
+      fs.promises.unlink(tmpZip).catch(() => {});
+    });
+  });
 });
 
 // ----------------- VITE MIDDLEWARE / STATIC SERVING -----------------
